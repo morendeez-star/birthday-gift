@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Christmas Anniversary ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #b30000, #2b0000);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* Snow */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* Container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+}
+
+/* Title */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    animation: glow 3s infinite;
+}
+
+@keyframes glow {
+    0%,100% { text-shadow: 0 0 10px #ffb3b3; }
+    50% { text-shadow: 0 0 25px white; }
+}
+
+/* Heart */
+.heart {
+    font-size: 80px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Letter */
+.letter {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    min-height: 160px;
+    white-space: pre-line;
+}
+
+/* Countdown */
+.countdown {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Slideshow */
+.slideshow img {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.35);
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.5s ease, transform 4s ease;
+}
+
+.slideshow img.show {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* Surprise Button */
+.surprise-btn {
+    display: none;
+    margin-top: 25px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.surprise-content {
+    text-align: center;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+.surprise-photo {
+    width: 260px;
+    max-width: 80vw;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: zoomIn 2s ease forwards;
+}
+
+@keyframes zoomIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.surprise-btn:hover {
+    background: white;
+    color: #8b0000;
+}
+
+.surprise-content {
+    text-align: center;
+}
+
+.surprise-photo {
+    width: 260px;
+    max-width: 80vw;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: photoIn 2s ease forwards;
+}
+
+@keyframes photoIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.surprise-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 0 25px white;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 1.2s;
+}
+
+/* Hidden message */
+.hidden-message {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1.2s ease;
+    white-space: pre-line;
+}
+
+.hidden-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Surprise Overlay */
+.surprise {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #ffcccc, #8b0000);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.surprise-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 0 25px white;
+    animation: pop 1.5s ease forwards;
+}
+
+@keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Footer */
+.footer {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Merry Christmas, My Love</h1>
+
+    <div class="heart" onclick="startExperience()">❤️</div>
+
+    <div class="letter" id="letter"></div>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="slideshow">
+        <img id="slide" src="photo1.png">
+    </div>
+
+    <button class="surprise-btn" id="surpriseBtn" onclick="showSurprise()">
+        Click for a surprise 💝
+    </button>
+
+    <div class="footer">Forever & always 🎄❤️</div>
+</div>
+
+<div class="surprise" id="surprise">
+    <div class="surprise-content">
+        <img 
+            src="surprise.jpg" 
+            class="surprise-photo" 
+            onclick="revealHiddenMessage()"
+        >
+
+        <div class="surprise-text">
+            Kuv hlub koj, wifey ❤️
+        </div>
+
+        <div class="hidden-message" id="hiddenMessage">
+            Surprise surprise beauitful &lt;3  
+            I've never thought we would make it this far.  
+            It's been a rough and harsh journey together,  
+            but I'm so proud of us for making it this far together.  
+            I love you
+        </div>
+    </div>
+</div>
+
+<script>
+// Snow
+function snow() {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.innerHTML = '❄';
+    s.style.left = Math.random() * window.innerWidth + 'px';
+    s.style.fontSize = Math.random() * 15 + 10 + 'px';
+    s.style.animationDuration = Math.random() * 5 + 5 + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 10000);
+}
+setInterval(snow, 200);
+
+function revealHiddenMessage() {
+    document.getElementById("hiddenMessage").classList.add("show");
+}
+
+// Love Letter Typing
+const text = 
+`It's almost our first anniversary together and I'm so proud of us,
+let's make it happen together baby.
+
+Mahal na mahal kita,
+I love you so much,
+Scarlet ❤️`;
+
+let index = 0;
+function typeLetter() {
+    if (index < text.length) {
+        letter.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeLetter, 50);
+    } else {
+        document.getElementById("surpriseBtn").style.display = "inline-block";
+    }
+}
+
+// Countdown
+const anniversaryDate = new Date("2026-03-18T00:00:00");
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = anniversaryDate - now;
+
+    if (diff <= 0) {
+        countdown.innerHTML = "Happy Anniversary, My Love ❤️";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+
+    countdown.innerHTML =
+        `Our anniversary in ${days} days, ${hours} hours, ${minutes} minutes ❤️`;
+}
+setInterval(updateCountdown, 1000);
+
+// Slideshow
+const photos = [
+    "photo1.png",
+    "photo2.jpg",
+    "photo3.jpg"
+];
+
+let current = 0;
+const slide = document.getElementById("slide");
+
+function showPhoto(index) {
+    slide.classList.remove("show");
+
+    setTimeout(() => {
+        slide.src = photos[index];
+        slide.onload = () => {
+            slide.classList.add("show");
+        };
+    }, 300);
+}
+
+// Start slideshow
+showPhoto(current);
+
+setInterval(() => {
+    current = (current + 1) % photos.length;
+    showPhoto(current);
+}, 5000);
+
+// Surprise
+function showSurprise() {
+    document.getElementById("surprise").style.display = "flex";
+}
+
+// Start
+function startExperience() {
+    typeLetter();
+    updateCountdown();
+}
+</script>
+
+</body>
+</html>
